@@ -1,0 +1,9 @@
+# Chỉ dùng khi chạy test: cổng riêng, bỏ tải plugin cho nhanh
+services:
+  prometheus:
+    ports: !override ["127.0.0.1:9141:9090"]
+  grafana:
+    ports: !override ["127.0.0.1:3141:3000"]
+    environment:
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"

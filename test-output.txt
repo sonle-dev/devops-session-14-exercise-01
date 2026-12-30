@@ -1,0 +1,13 @@
+== 1. Đăng nhập admin/admin: {"id":1,"name":"Main Org.","address":{"address1":"","address2":"","city":"","zipCode":"","state":"","country":""}}
+== 2. Bẫy: thử hai URL
+http://localhost:9090
+  Save & test: {"message":"Post \"http://localhost:9090/api/v1/query\": dial tcp [::1]:9090: connect: connection refused - There was an error returned querying the Prometheus API.","status":"ERROR"}
+http://prometheus:9090
+  Save & test: {"details":{"application":"Prometheus","features":{"rulerApiEnabled":false}},"message":"Successfully queried the Prometheus API.","status":"OK"}
+== 3. Trong container Grafana
+172.20.0.2        prometheus  prometheus
+::1               localhost  localhost
+IP container prometheus: 172.20.0.2
+== 4. Truy vấn up qua Grafana
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"localhost:9090","job":"prometheus"},"value":[1798618885.957,"1"]}]}}
+== PASS
